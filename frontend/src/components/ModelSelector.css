@@ -1,0 +1,105 @@
+/* ═══ ModelSelector Component ═══ */
+.modelSelectorWrapper {
+  position: relative;
+  z-index: var(--z-dropdown);
+}
+
+.modelSelectorTrigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  outline: none;
+  white-space: nowrap;
+}
+
+.modelSelectorTrigger:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+}
+
+.modelSelectorTrigger .modelIcon {
+  display: flex;
+  align-items: center;
+  color: var(--accent-violet);
+}
+
+.modelSelectorTrigger .chevron {
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-base);
+}
+
+.modelSelectorTrigger .chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.modelDropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  padding: 6px;
+  background: rgba(18, 18, 32, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-sm);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+  z-index: var(--z-dropdown);
+}
+
+.modelOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  font-family: var(--font-family);
+  font-size: var(--font-size-filename);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  width: 100%;
+  text-align: left;
+  outline: none;
+}
+
+.modelOption:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-primary);
+}
+
+.modelOption.active {
+  background: rgba(99, 102, 241, 0.12);
+  color: var(--text-primary);
+}
+
+.modelOption .modelProvider {
+  font-size: var(--font-size-hint);
+  color: var(--text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.modelOption .checkMark {
+  color: var(--accent-indigo);
+  display: flex;
+  align-items: center;
+}

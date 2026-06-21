@@ -1,0 +1,73 @@
+/* ═══ GlassCard Component ═══ */
+.glassCard {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.glassCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+
+.glassCard.hoverable:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.glassCard.clickable {
+  cursor: pointer;
+}
+
+/* Glow variants */
+.glassCard.glowIndigo {
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(99, 102, 241, 0.08);
+}
+.glassCard.glowIndigo:hover {
+  box-shadow: var(--glass-shadow-hover), 0 0 40px rgba(99, 102, 241, 0.15);
+}
+
+.glassCard.glowViolet {
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(139, 92, 246, 0.08);
+}
+.glassCard.glowViolet:hover {
+  box-shadow: var(--glass-shadow-hover), 0 0 40px rgba(139, 92, 246, 0.15);
+}
+
+.glassCard.glowSky {
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(14, 165, 233, 0.08);
+}
+
+.glassCard.glowEmerald {
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(16, 185, 129, 0.08);
+}
+
+.glassCard.noPadding {
+  padding: 0;
+}
+
+.glassCard.smallRadius {
+  border-radius: var(--glass-radius-sm);
+}
+
+.glassCard.xsRadius {
+  border-radius: var(--glass-radius-xs);
+}
+
+.glassCard.pillRadius {
+  border-radius: var(--glass-radius-pill);
+}

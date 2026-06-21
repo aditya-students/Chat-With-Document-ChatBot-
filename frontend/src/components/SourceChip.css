@@ -1,0 +1,73 @@
+/* ═══ SourceChip Component ═══ */
+.sourceChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-size-hint);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.sourceChip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: rgba(251, 191, 36, 0.9);
+}
+
+.sourceChip .chipIcon {
+  display: flex;
+  align-items: center;
+  color: rgba(251, 191, 36, 0.6);
+}
+
+.sourceChip.expanded {
+  background: rgba(251, 191, 36, 0.06);
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+/* Tooltip / expanded snippet */
+.chipTooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 12px 14px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: rgba(20, 20, 35, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 191, 36, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+}
+
+.chipTooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  border: 6px solid transparent;
+  border-top-color: rgba(20, 20, 35, 0.95);
+}
+
+.chipTooltipLabel {
+  font-size: var(--font-size-hint);
+  font-weight: var(--font-weight-semibold);
+  color: rgba(251, 191, 36, 0.8);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

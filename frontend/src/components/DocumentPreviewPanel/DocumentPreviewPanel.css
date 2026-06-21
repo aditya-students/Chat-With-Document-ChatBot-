@@ -1,0 +1,87 @@
+/* ═══ DocumentPreviewPanel — Animations & Utilities ═══ */
+
+/* Skeleton shimmer */
+@keyframes dpp-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Active page pulse */
+@keyframes dpp-pagePulse {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* Page thumbnail entrance */
+@keyframes dpp-fadeScaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Reference card entrance */
+@keyframes dpp-slideInRight {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Custom scrollbar ── */
+.dpp-scroll-body::-webkit-scrollbar {
+  width: 3px;
+}
+.dpp-scroll-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dpp-scroll-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+.dpp-scroll-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Skeleton shimmer pseudo-element ── */
+.dpp-skeleton {
+  position: relative;
+  overflow: hidden;
+}
+.dpp-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  animation: dpp-shimmer 1.5s infinite;
+}
+
+/* ── Animation classes ── */
+.dpp-page-enter {
+  animation: dpp-fadeScaleIn 280ms ease both;
+}
+
+.dpp-page-pulse {
+  animation: dpp-pagePulse 0.45s ease;
+}
+
+.dpp-ref-enter {
+  animation: dpp-slideInRight 240ms ease both;
+}
+
+/* ── Excerpt line-clamp ── */
+.dpp-excerpt-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dpp-excerpt-expanded {
+  display: -webkit-box;
+  -webkit-line-clamp: 999;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

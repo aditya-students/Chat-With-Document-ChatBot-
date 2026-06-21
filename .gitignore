@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.eslintcache
+
+# Backend specific
+src/temp_uploads/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

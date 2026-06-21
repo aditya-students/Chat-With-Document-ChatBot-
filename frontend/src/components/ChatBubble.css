@@ -1,0 +1,131 @@
+/* ═══ ChatBubble Component ═══ */
+.chatBubbleRow {
+  display: flex;
+  gap: 12px;
+  max-width: 78%;
+  animation: fadeIn 0.3s ease;
+}
+
+.chatBubbleRow.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chatBubbleRow.ai {
+  align-self: flex-start;
+}
+
+.bubbleAvatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.bubbleAvatar.user {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.3));
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #c7d2fe;
+}
+
+.bubbleAvatar.ai {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(16, 185, 129, 0.15));
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  color: #7dd3fc;
+}
+
+.bubbleContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bubble {
+  padding: 14px 18px;
+  font-size: var(--font-size-chat);
+  line-height: var(--line-height-chat);
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.bubble.user {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.12));
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-bottom-right-radius: 6px;
+  color: var(--text-primary);
+}
+
+.bubble.ai {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-left-radius: 6px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.bubble.ai::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  border-radius: 18px 18px 0 0;
+}
+
+.bubbleText {
+  white-space: pre-wrap;
+}
+
+.bubbleText strong {
+  color: var(--text-white);
+  font-weight: 600;
+}
+
+.bubbleText code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.bubbleTimestamp {
+  font-size: var(--font-size-hint);
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+.chatBubbleRow.user .bubbleTimestamp {
+  text-align: right;
+}
+
+/* Source citations */
+.sourceCitations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+/* Streaming cursor */
+.streamCursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: var(--accent-indigo);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursorBlink 1s ease-in-out infinite;
+}

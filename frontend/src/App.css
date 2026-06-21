@@ -1,0 +1,23 @@
+/* ═══ App Shell — Layout ═══ */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Responsive tweaks */
+@media (max-width: 1199px) {
+  .app {
+    /* Right panel becomes overlay on tablet */
+  }
+}
+
+@media (max-width: 767px) {
+  .app {
+    /* Sidebar becomes slide-in drawer */
+    flex-direction: column;
+  }
+}
